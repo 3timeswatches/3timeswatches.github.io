@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3times.watches · Vintage watches</title>
+<meta name="description" content="Relojes vintage seleccionados a mano por tres amigos. Vintage watches · Timeless design.">
+<meta property="og:title" content="3times.watches">
+<meta property="og:description" content="Vintage watches · Timeless design">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F3EDE5">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Montserrat:wght@500;600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{
+  --bg:#F3EDE5; --surface:#FAF7F2; --sunk:#E9E1D7; --ink:#141210; --muted:#776D63; --line:#DDD3C7;
+  --brass:#7D6446; --on-ink:#F3EDE5;
+  --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-caps:"Montserrat","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(16px,4vw,56px);
+  --max:1320px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12100E; --surface:#1A1714; --sunk:#24201C; --ink:#F3EDE5; --muted:#A3988C; --line:#332D27;
+  --brass:#C9AE8A; --on-ink:#12100E; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12100E; --surface:#1A1714; --sunk:#24201C; --ink:#F3EDE5; --muted:#A3988C; --line:#332D27;
+  --brass:#C9AE8A; --on-ink:#12100E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.caps{font-family:var(--f-caps);font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em}
+.logo{display:block;aspect-ratio:640/197;background:var(--ink);-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.scrolled{border-bottom-color:var(--line)}
+.bar-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding-top:env(safe-area-inset-top,0px)}
+.bar .mini{width:92px;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.bar.scrolled .mini{opacity:1;transform:none}
+.nav{display:flex;gap:clamp(18px,2.6vw,40px)}
+.nav a{text-decoration:none;color:var(--muted);transition:color .2s;padding:8px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+.tools{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{background:none;border:0;border-radius:999px;padding:5px 10px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.ig{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--ink)}
+.ig:hover{background:var(--sunk)}
+.ig svg{width:19px;height:19px}
+.subnav{display:none}
+@media (max-width:820px){
+  .bar-in{grid-template-columns:auto 1fr;height:56px}
+  .bar .nav{display:none}
+  .bar .mini{width:84px}
+  .subnav{display:flex;justify-content:space-between;overflow-x:auto;scrollbar-width:none;gap:18px;padding:0 var(--pad) 12px;margin-top:-2px;letter-spacing:.2em;font-size:10px}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a{white-space:nowrap;text-decoration:none;color:var(--muted)}
+}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(86svh - 60px);display:grid;place-items:center;text-align:center;padding:48px 0 64px;position:relative}
+.hero-in{display:flex;flex-direction:column;align-items:center}
+.hero .est{color:var(--muted);display:flex;align-items:center;gap:14px}
+.hero .est::before,.hero .est::after{content:"";width:36px;height:1px;background:var(--line)}
+.hero .logo{width:min(600px,80vw);margin:28px 0 22px}
+.hero .tag{color:var(--ink)}
+.hero p{max-width:440px;margin:30px auto 0;color:var(--muted);font-size:15px}
+.hero .cue{margin-top:40px;text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink)}
+.hero .cue i{width:1px;height:44px;background:linear-gradient(var(--ink),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.01%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){.hero .cue i{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(64px,10vw,128px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{margin:8px 0 0;font:400 clamp(34px,5vw,56px)/1.02 var(--f-display);letter-spacing:-.01em}
+.head h2 em{font-style:italic}
+.head .caps{color:var(--muted)}
+.head .count{color:var(--muted);white-space:nowrap}
+
+/* ---------- grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(14px,2vw,28px)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sunk)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph img.alt{opacity:0}
+@media (hover:hover){
+  .card:hover .ph img{transform:scale(1.035)}
+  .card:hover .ph img.alt{opacity:1}
+}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.cap{padding-top:16px;display:grid;gap:4px}
+.cap .caps{font-size:10px;color:var(--muted)}
+.cap h3{margin:0;font:400 clamp(19px,2vw,24px)/1.15 var(--f-display)}
+.cap .mono{color:var(--muted)}
+.badge{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);padding:6px 10px 5px;font-size:9px}
+.archive .ph img{filter:grayscale(1) contrast(.95)}
+.archive .card .ph::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 18%,transparent)}
+.empty{border:1px solid var(--line);padding:48px 24px;text-align:center;color:var(--muted)}
+.empty a{color:var(--ink)}
+.skel .ph{animation:pulse 1.6s ease-in-out infinite}
+.skel .ln{height:12px;background:var(--sunk);margin-top:14px;width:60%;animation:pulse 1.6s ease-in-out infinite}
+.skel .ln+.ln{width:40%;margin-top:8px}
+@keyframes pulse{50%{opacity:.55}}
+
+/* ---------- about ---------- */
+.about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,96px);align-items:start}
+.about h2{margin:14px 0 0;font:400 clamp(36px,5.2vw,64px)/1.02 var(--f-display);letter-spacing:-.01em}
+.about h2 em{font-style:italic}
+.about .lead{font-size:clamp(17px,1.6vw,19px);line-height:1.65;margin:0 0 36px}
+.pillars{display:grid;gap:0;border-top:1px solid var(--line)}
+.pillar{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.pillar .n{font:italic 400 22px/1 var(--f-display);color:var(--brass);padding-top:2px}
+.pillar b{display:block;font-weight:600;font-size:15px;margin-bottom:2px}
+.pillar span{color:var(--muted);font-size:14.5px}
+@media (max-width:820px){.about-in{grid-template-columns:1fr}}
+
+/* ---------- sell ---------- */
+.sell{text-align:center}
+.sell h2{margin:16px auto 0;font:400 clamp(32px,4.6vw,54px)/1.06 var(--f-display);max-width:760px}
+.sell h2 em{font-style:italic}
+.sell p{color:var(--muted);max-width:520px;margin:20px auto 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);text-decoration:none;cursor:pointer;transition:opacity .2s,background .2s,color .2s}
+.btn:hover{opacity:.86}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--on-ink);opacity:1}
+.btn svg{width:17px;height:17px;flex:none}
+.btn .caps,.info .btn .caps{color:inherit;letter-spacing:.22em}
+.buy .row .btn{min-width:0;padding:0 18px}
+.buy .btn .caps{font-size:10.5px;letter-spacing:.16em;text-align:center}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot .logo{width:150px}
+.foot .meta{color:var(--muted);text-align:right;display:grid;gap:6px}
+.foot .meta a{text-decoration:none;color:var(--ink)}
+@media (max-width:600px){.foot .meta{text-align:left}}
+
+/* ---------- detail ---------- */
+dialog.detail{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}
+dialog.detail:focus{outline:none}
+dialog.detail::backdrop{background:var(--bg)}
+dialog.detail[open]{animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.d-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:100%}
+.gal{position:relative;background:var(--sunk);min-height:0}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px}
+.dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.dots button[aria-current="true"]{background:#fff}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;cursor:pointer}
+.arrow svg{width:18px;height:18px}
+.arrow.prev{left:16px}.arrow.next{right:16px}
+@media (hover:none){.arrow{display:none}}
+.info{overflow-y:auto;padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px) calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.close{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.close svg{width:18px;height:18px}
+.info .caps{color:var(--muted)}
+.info h2{margin:12px 0 0;font:400 clamp(38px,4.6vw,60px)/1 var(--f-display);letter-spacing:-.01em}
+.specs{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:28px 0 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs dt{font-family:var(--f-caps);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.specs dd{margin:4px 0 0;font-size:15px}
+.info .sum{font-size:16.5px;line-height:1.7;margin:28px 0 0}
+.hl{list-style:none;padding:0;margin:24px 0 0;display:grid}
+.hl li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line);position:relative;font-size:14.5px}
+.hl li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:1px;background:var(--brass)}
+.buy{margin-top:auto;padding-top:36px;display:grid;gap:12px}
+.price{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px}
+.price .v{font:italic 400 22px var(--f-display)}
+.price .v.sold{font-style:normal;font-family:var(--f-caps);font-size:12px;letter-spacing:.32em}
+.buy .row{display:grid;grid-template-columns:1fr auto;gap:10px}
+@media (max-width:820px){
+  .d-in{display:block;height:auto;min-height:100%}
+  dialog.detail{overflow-y:auto}
+  .gal{aspect-ratio:4/5;max-height:78svh;width:100%}
+  .info{overflow:visible}
+  .specs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--on-ink);padding:10px 18px;opacity:0;transition:.3s;z-index:50;pointer-events:none;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a href="#top" aria-label="3times.watches"><span class="logo mini"></span></a>
+    <nav class="nav caps" aria-label="Main">
+      <a href="#coleccion" data-t="nav_collection">Colección</a>
+      <a href="#archivo" data-t="nav_archive" data-archive-link hidden>Archivo</a>
+      <a href="#nosotros" data-t="nav_about">Nosotros</a>
+      <a href="#vende" data-t="nav_sell">Vende tu reloj</a>
+    </nav>
+    <div class="tools">
+      <div class="lang caps" role="group" aria-label="Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="ig" href="https://www.instagram.com/3times.watches/" target="_blank" rel="noopener" aria-label="Instagram @3times.watches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  </div>
+  <nav class="subnav caps" aria-label="Sections">
+    <a href="#coleccion" data-t="nav_collection">Colección</a>
+    <a href="#archivo" data-t="nav_archive" data-archive-link hidden>Archivo</a>
+    <a href="#nosotros" data-t="nav_about">Nosotros</a>
+    <a href="#vende" data-t="nav_sell">Vende tu reloj</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <span class="est caps">Est. 2026</span>
+      <h1 class="sr">3times.watches</h1>
+      <span class="logo" role="img" aria-label="3times.watches"></span>
+      <span class="tag caps" data-t="tagline">Vintage watches · Timeless design</span>
+      <p data-t="hero_p">Relojes vintage elegidos a mano por tres amigos. Pocas piezas, bien escogidas y contadas con honestidad.</p>
+      <a class="cue caps" href="#coleccion"><span data-t="hero_cta">Ver la colección</span><i></i></a>
+    </div>
+  </section>
+
+  <section class="block" id="coleccion" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="caps" data-t="avail_k">Disponibles</span><h2 data-t="avail_h" data-html>La <em>colección</em></h2></div>
+        <span class="count mono" id="availCount"></span>
+      </div>
+      <div class="grid" id="availGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block archive" id="archivo" hidden style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="caps" data-t="arch_k">Archivo</span><h2 data-t="arch_h" data-html>Ya tienen <em>dueño</em></h2></div>
+        <span class="count mono" id="soldCount"></span>
+      </div>
+      <div class="grid" id="soldGrid"></div>
+    </div>
+  </section>
+
+  <section class="block about" id="nosotros">
+    <div class="wrap about-in">
+      <div>
+        <span class="caps" data-t="about_k" style="color:var(--muted)">Nosotros</span>
+        <h2 data-t="about_h" data-html>Tres amigos,<br><em>una obsesión.</em></h2>
+      </div>
+      <div>
+        <p class="lead" data-t="about_p">Somos tres amigos a los que nos pueden los relojes con historia. Buscamos piezas vintage que merecen una segunda vida, las estudiamos una a una y solo ofrecemos las que nosotros mismos llevaríamos.</p>
+        <div class="pillars">
+          <div class="pillar"><span class="n">I.</span><div><b data-t="p1_t">Elegidos a mano</b><span data-t="p1_d">Cada reloj pasa por nuestras manos antes de llegar aquí. Preferimos pocas piezas y buenas.</span></div></div>
+          <div class="pillar"><span class="n">II.</span><div><b data-t="p2_t">Contados con honestidad</b><span data-t="p2_d">Referencia, año, estado y detalles. Lo bueno y lo que hay que saber, sin adornos.</span></div></div>
+          <div class="pillar"><span class="n">III.</span><div><b data-t="p3_t">Trato directo</b><span data-t="p3_d">Hablas con nosotros, no con una tienda. Preguntas, fotos extra o una llamada: lo que necesites.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sell" id="vende">
+    <div class="wrap">
+      <span class="caps" data-t="sell_k" style="color:var(--muted)">Vende tu reloj</span>
+      <h2 data-t="sell_h" data-html>¿Tienes un reloj que <em>ya no usas</em>?</h2>
+      <p data-t="sell_p">Lo valoramos sin compromiso. Mándanos unas fotos por Instagram con la marca, el modelo y su estado, y te respondemos.</p>
+      <a class="btn" href="https://ig.me/m/3times.watches" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg><span class="caps" data-t="sell_cta">Escríbenos</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="logo"></span><p class="caps" style="color:var(--muted);margin:14px 0 0" data-t="tagline">Vintage watches · Timeless design</p></div>
+    <div class="meta mono">
+      <a href="https://www.instagram.com/3times.watches/" target="_blank" rel="noopener">@3times.watches</a>
+      <span id="updated"></span>
+      <span>© <span id="yr">2026</span> 3times.watches</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="detail" id="detail" aria-labelledby="dTitle" tabindex="-1">
+  <button class="close" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="d-in">
+    <div class="gal">
+      <div class="track" id="track"></div>
+      <button class="arrow prev" type="button" data-step="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow next" type="button" data-step="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const IG = 'https://www.instagram.com/3times.watches/';
+const DM = 'https://ig.me/m/3times.watches';
+const T = {
+  es: {
+    nav_collection:'Colección', nav_archive:'Archivo', nav_about:'Nosotros', nav_sell:'Vende tu reloj',
+    tagline:'Vintage watches · Timeless design',
+    hero_p:'Relojes vintage elegidos a mano por tres amigos. Pocas piezas, bien escogidas y contadas con honestidad.',
+    hero_cta:'Ver la colección',
+    avail_k:'Disponibles', avail_h:'La <em>colección</em>',
+    arch_k:'Archivo', arch_h:'Ya tienen <em>dueño</em>',
+    about_k:'Nosotros', about_h:'Tres amigos,<br><em>una obsesión.</em>',
+    about_p:'Somos tres amigos a los que nos pueden los relojes con historia. Buscamos piezas vintage que merecen una segunda vida, las estudiamos una a una y solo ofrecemos las que nosotros mismos llevaríamos.',
+    p1_t:'Elegidos a mano', p1_d:'Cada reloj pasa por nuestras manos antes de llegar aquí. Preferimos pocas piezas y buenas.',
+    p2_t:'Contados con honestidad', p2_d:'Referencia, año, estado y detalles. Lo bueno y lo que hay que saber, sin adornos.',
+    p3_t:'Trato directo', p3_d:'Hablas con nosotros, no con una tienda. Preguntas, fotos extra o una llamada: lo que necesites.',
+    sell_k:'Vende tu reloj', sell_h:'¿Tienes un reloj que <em>ya no usas</em>?',
+    sell_p:'Lo valoramos sin compromiso. Mándanos unas fotos por Instagram con la marca, el modelo y su estado, y te respondemos.',
+    sell_cta:'Escríbenos',
+    pieces: n => n === 1 ? '1 pieza' : `${n} piezas`,
+    year:'Año', ref:'Referencia', cond:'Estado',
+    price:'Precio', on_request:'A consultar', sold:'Vendido', sold_badge:'Vendido', new_badge:'Nuevo',
+    ask:'Consultar por Instagram', similar:'Buscar uno parecido', share:'Compartir', copied:'Enlace copiado',
+    empty:'Nuevas piezas muy pronto. Mientras tanto, síguenos en <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a>.',
+    error:'No hemos podido cargar la colección. Vuelve a intentarlo en un momento o visítanos en <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a>.',
+    updated: d => `Actualizado el ${d}`, close:'Cerrar', prev:'Anterior', next:'Siguiente', photo: (i,n) => `Foto ${i} de ${n}`,
+    dm_text: w => `¡Hola! Me interesa el ${w}.`, dm_copied:'Mensaje copiado: pégalo en Instagram',
+  },
+  en: {
+    nav_collection:'Collection', nav_archive:'Archive', nav_about:'About', nav_sell:'Sell your watch',
+    tagline:'Vintage watches · Timeless design',
+    hero_p:'Vintage watches hand-picked by three friends. Few pieces, carefully chosen and honestly described.',
+    hero_cta:'See the collection',
+    avail_k:'Available', avail_h:'The <em>collection</em>',
+    arch_k:'Archive', arch_h:'Found a <em>new home</em>',
+    about_k:'About us', about_h:'Three friends,<br><em>one obsession.</em>',
+    about_p:'We are three friends who can’t resist a watch with a story. We look for vintage pieces that deserve a second life, study each one closely and only offer the ones we would wear ourselves.',
+    p1_t:'Hand-picked', p1_d:'Every watch goes through our hands before it gets here. We prefer few pieces, and good ones.',
+    p2_t:'Honestly described', p2_d:'Reference, year, condition and details. The good and what you should know, no embellishment.',
+    p3_t:'Direct contact', p3_d:'You talk to us, not to a shop. Questions, extra photos or a call: whatever you need.',
+    sell_k:'Sell your watch', sell_h:'Have a watch you <em>no longer wear</em>?',
+    sell_p:'We’ll value it with no strings attached. Send us a few photos on Instagram with the brand, model and condition, and we’ll get back to you.',
+    sell_cta:'Message us',
+    pieces: n => n === 1 ? '1 piece' : `${n} pieces`,
+    year:'Year', ref:'Reference', cond:'Condition',
+    price:'Price', on_request:'On request', sold:'Sold', sold_badge:'Sold', new_badge:'New',
+    ask:'Ask on Instagram', similar:'Find me a similar one', share:'Share', copied:'Link copied',
+    empty:'New pieces coming soon. Meanwhile, follow us on <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a>.',
+    error:'We couldn’t load the collection. Try again in a moment or visit us on <a href="'+IG+'" target="_blank" rel="noopener">Instagram</a>.',
+    updated: d => `Updated ${d}`, close:'Close', prev:'Previous', next:'Next', photo: (i,n) => `Photo ${i} of ${n}`,
+    dm_text: w => `Hi! I'm interested in the ${w}.`, dm_copied:'Message copied: paste it in Instagram',
+  },
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = { lang: 'es', watches: null, updated: null, failed: false, open: null };
+try { const l = localStorage.getItem('3t-lang'); S.lang = (l === 'es' || l === 'en') ? l : (/^(es|ca|gl|eu)/i.test(navigator.language || 'es') ? 'es' : 'en'); } catch { S.lang = /^(es|ca|gl|eu)/i.test(navigator.language || 'es') ? 'es' : 'en'; }
+const t = (k, ...a) => { const v = T[S.lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const loc = o => (o && (o[S.lang] || o.en || o.es)) || (Array.isArray(o) ? o : '');
+const title = w => [w.brand, w.model].filter(Boolean).join(' ');
+const shortName = w => (w.model && w.model.length > 2) ? w.model : title(w);
+const NEW_MS = 14 * 864e5;
+
+function applyLang() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = t(el.dataset.t); if (v == null) return;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
+  $('[data-close]').setAttribute('aria-label', t('close'));
+  $('.arrow.prev').setAttribute('aria-label', t('prev'));
+  $('.arrow.next').setAttribute('aria-label', t('next'));
+  render();
+  if (S.open) renderDetail(S.open);
+}
+
+function card(w) {
+  const name = title(w);
+  const meta = [w.year, w.ref].filter(Boolean).join(' · ');
+  const isNew = w.state === 'available' && w.t && Date.now() - w.t < NEW_MS;
+  const badge = w.state === 'sold' ? `<span class="badge caps">${t('sold_badge')}</span>` : isNew ? `<span class="badge caps">${t('new_badge')}</span>` : '';
+  return `<a class="card" href="#reloj/${encodeURIComponent(w.id)}" data-id="${esc(w.id)}">
+    <div class="ph">
+      <img src="${esc(w.photos[0])}" alt="${esc(name)}" loading="lazy" decoding="async">
+      ${w.photos[1] ? `<img class="alt" src="${esc(w.photos[1])}" alt="" loading="lazy" decoding="async" aria-hidden="true">` : ''}
+      ${badge}
+    </div>
+    <div class="cap">
+      <span class="caps">${esc(w.brand)}</span>
+      <h3>${esc(shortName(w))}</h3>
+      ${meta ? `<span class="mono">${esc(meta)}</span>` : ''}
+    </div>
+  </a>`;
+}
+
+function render() {
+  const grid = $('#availGrid');
+  if (S.failed) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${t('error')}</div>`; $('#availCount').textContent = ''; return; }
+  if (!S.watches) {
+    grid.innerHTML = Array.from({length: 3}, () => '<div class="skel"><div class="ph"></div><div class="ln"></div><div class="ln"></div></div>').join('');
+    return;
+  }
+  const avail = S.watches.filter(w => w.state === 'available');
+  const sold = S.watches.filter(w => w.state === 'sold');
+  $('#availCount').textContent = avail.length ? t('pieces', avail.length) : '';
+  grid.innerHTML = avail.length ? avail.map(card).join('') : `<div class="empty" style="grid-column:1/-1">${t('empty')}</div>`;
+  $('#archivo').hidden = !sold.length;
+  document.querySelectorAll('[data-archive-link]').forEach(a => a.hidden = !sold.length);
+  $('#soldCount').textContent = sold.length ? t('pieces', sold.length) : '';
+  $('#soldGrid').innerHTML = sold.map(card).join('');
+  if (S.updated) {
+    const d = new Date(S.updated);
+    $('#updated').textContent = isNaN(d) ? '' : t('updated', d.toLocaleDateString(S.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+  }
+}
+
+// ---------- detail ----------
+const dlg = $('#detail');
+function renderDetail(id) {
+  const w = (S.watches || []).find(x => x.id === id); if (!w) return false;
+  const name = title(w);
+  $('#track').innerHTML = w.photos.map((p, i) => `<img src="${esc(p)}" alt="${esc(name)} · ${esc(t('photo', i + 1, w.photos.length))}" ${i ? 'loading="lazy"' : ''} decoding="async">`).join('');
+  $('#dots').innerHTML = w.photos.length > 1 ? w.photos.map((_, i) => `<button type="button" data-dot="${i}" aria-label="${esc(t('photo', i + 1, w.photos.length))}" ${i ? '' : 'aria-current="true"'}></button>`).join('') : '';
+  document.querySelectorAll('.arrow').forEach(a => a.hidden = w.photos.length < 2);
+  const specs = [['year', w.year], ['ref', w.ref], ['cond', loc(w.cond)]].filter(([, v]) => v);
+  const hl = loc(w.highlights) || [];
+  const sold = w.state === 'sold';
+  $('#info').innerHTML = `
+    <span class="caps">${esc(w.brand)}</span>
+    <h2 id="dTitle">${esc(shortName(w))}</h2>
+    ${specs.length ? `<dl class="specs">${specs.map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+    ${loc(w.summary) ? `<p class="sum">${esc(loc(w.summary))}</p>` : ''}
+    ${hl.length ? `<ul class="hl">${hl.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+    <div class="buy">
+      <div class="price"><span class="caps" style="color:var(--muted)">${t('price')}</span><span class="v ${sold ? 'sold' : ''}">${sold ? t('sold') : t('on_request')}</span></div>
+      <div class="row">
+        <a class="btn" href="${DM}" target="_blank" rel="noopener" data-dm><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg><span class="caps">${sold ? t('similar') : t('ask')}</span></a>
+        <button class="btn ghost" type="button" data-share aria-label="${t('share')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      </div>
+    </div>`;
+  return true;
+}
+function openDetail(id, push) {
+  if (!renderDetail(id)) return;
+  S.open = id;
+  if (!dlg.open) { dlg.showModal(); document.body.style.overflow = 'hidden'; dlg.focus(); }
+  $('#track').scrollLeft = 0; dlg.scrollTop = 0; $('#info').scrollTop = 0;
+  const h = '#reloj/' + encodeURIComponent(id);
+  if (push && location.hash !== h) history.pushState({ w: id }, '', h);
+  document.title = title(S.watches.find(x => x.id === id)) + ' · 3times.watches';
+}
+function closeDetail(fromPop) {
+  if (!dlg.open) return;
+  S.open = null; dlg.close(); document.body.style.overflow = '';
+  document.title = '3times.watches · Vintage watches';
+  if (!fromPop && location.hash.startsWith('#reloj/')) {
+    if (history.state && history.state.w) history.back(); else history.replaceState(null, '', location.pathname + location.search + '#coleccion');
+  }
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('.card');
+  if (c && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openDetail(c.dataset.id, true); return; }
+  if (e.target.closest('[data-close]')) { closeDetail(); return; }
+  const lb = e.target.closest('[data-lang]');
+  if (lb) { S.lang = lb.dataset.lang; try { localStorage.setItem('3t-lang', S.lang); } catch {} applyLang(); return; }
+  const st = e.target.closest('[data-step]');
+  if (st) { const tr = $('#track'); tr.scrollBy({ left: tr.clientWidth * +st.dataset.step, behavior: 'smooth' }); return; }
+  const dot = e.target.closest('[data-dot]');
+  if (dot) { const tr = $('#track'); tr.scrollTo({ left: tr.clientWidth * +dot.dataset.dot, behavior: 'smooth' }); return; }
+  if (e.target.closest('[data-share]')) { share(); return; }
+  if (e.target.closest('[data-dm]')) { copyDmText(); }
+});
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+$('#track').addEventListener('scroll', () => {
+  const tr = $('#track'); const i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  document.querySelectorAll('#dots button').forEach((b, k) => b.toggleAttribute('aria-current', k === i));
+}, { passive: true });
+addEventListener('popstate', () => route(true));
+function route(fromPop) {
+  const m = location.hash.match(/^#reloj\/(.+)$/);
+  if (m && S.watches) openDetail(decodeURIComponent(m[1]), false);
+  else if (!m) closeDetail(fromPop);
+}
+async function share() {
+  const w = S.watches.find(x => x.id === S.open); if (!w) return;
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: title(w) + ' · 3times.watches', url }); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); toast(t('copied')); } catch {}
+}
+function copyDmText() {
+  // Instagram DMs can't be pre-filled, so put a ready message on the clipboard.
+  const w = S.watches.find(x => x.id === S.open); if (!w || !navigator.clipboard) return;
+  navigator.clipboard.writeText(t('dm_text', [title(w), w.ref && `(ref. ${w.ref})`].filter(Boolean).join(' ')) + ' ' + location.href).then(() => toast(t('dm_copied'))).catch(() => {});
+}
+let tt; function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+
+// ---------- chrome ----------
+const bar = $('#bar');
+const onScroll = () => bar.classList.toggle('scrolled', scrollY > window.innerHeight * 0.45);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#yr').textContent = new Date().getFullYear();
+
+// ---------- data ----------
+applyLang();
+fetch('data/watches.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    S.watches = (d.watches || []).filter(w => w && w.id && Array.isArray(w.photos) && w.photos.length);
+    S.updated = d.updated; render(); route(false);
+  })
+  .catch(() => { S.failed = true; render(); });
+</script>
+</body>
+</html>
