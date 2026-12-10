@@ -23,6 +23,7 @@ COLOUR  warm paper #F3EDE5, black ink, brass for the seconds hand and the tiny w
 TYPE    Bodoni Moda (from the 3TIMES logo), Montserrat caps, Manrope body, Plex Mono for refs
 */
 :root{
+  --r:12px;
   --bg:#F3EDE5; --surface:#FAF7F2; --sunk:#E9E1D7; --ink:#141210; --muted:#776D63; --line:#DDD3C7;
   --brass:#7D6446; --on-ink:#F3EDE5; --dial:#CDBFAE;
   --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
@@ -119,9 +120,9 @@ button{font:inherit;color:inherit}
 /* ---------- scroll reveal ---------- */
 .js .rv{opacity:0;translate:0 22px;transition:opacity 1s ease,translate 1.1s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;translate:0 0}
-.js .card.rv .ph{clip-path:inset(14% 6% 0 6%);transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
-.js .card.rv .ph img:first-child{scale:1.12;transition:scale 1.6s var(--ease),opacity .6s ease,transform 1.2s var(--ease);transition-delay:var(--d,0s),0s,0s}
-.js .card.rv.in .ph{clip-path:inset(0 0 0 0)}
+.js .card.rv .ph{clip-path:inset(14% 6% 0 6% round var(--r));transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+.js .card.rv .ph img:first-child{scale:1.12;transition:scale 1.6s var(--ease),opacity 1.4s cubic-bezier(.45,0,.25,1),transform 1.2s var(--ease);transition-delay:var(--d,0s),0s,0s}
+.js .card.rv.in .ph{clip-path:inset(0 0 0 0 round var(--r))}
 .js .card.rv.in .ph img:first-child{scale:1}
 .js .head.rv{translate:0 0}
 .js .head.rv h2{clip-path:inset(0 0 100% 0);translate:0 .3em;transition:clip-path 1.1s var(--ease),translate 1.1s var(--ease)}
@@ -149,24 +150,29 @@ section.block{padding:clamp(64px,10vw,128px) 0}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(14px,2vw,28px)}
 @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
-.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sunk)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease,transform 1.2s var(--ease)}
-.ph img.alt{opacity:0}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sunk);border-radius:var(--r);isolation:isolate}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s cubic-bezier(.45,0,.25,1),transform 1.2s var(--ease)}
+.ph img{opacity:0;z-index:0}
+.ph img.on{opacity:1;z-index:2}
+.ph img.prev{opacity:1;z-index:1}
+.bars{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:5px;z-index:3;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.bars i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.4);box-shadow:0 0 0 .5px rgba(0,0,0,.08);transition:background 1.2s ease}
+.bars i.on{background:#fff}
 @media (hover:hover){
   .card:hover .ph img{transform:scale(1.035)}
-  .card:hover .ph img.alt{opacity:1}
+  .card:hover .bars{opacity:1}
 }
 .card:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .cap{padding-top:16px;display:grid;gap:4px}
 .cap .caps{font-size:10px;color:var(--muted)}
 .cap h3{margin:0;font:400 clamp(19px,2vw,24px)/1.15 var(--f-display)}
 .cap .mono{color:var(--muted)}
-.badge{position:absolute;top:12px;left:12px;background:var(--bg);color:var(--ink);padding:6px 10px 5px;font-size:9px;z-index:1}
+.badge{position:absolute;top:12px;left:12px;border-radius:4px;background:var(--bg);color:var(--ink);padding:6px 10px 5px;font-size:9px;z-index:4}
 .archive .ph img{filter:grayscale(1) contrast(.95)}
 .empty{border:1px solid var(--line);padding:48px 24px;text-align:center;color:var(--muted)}
 .empty a{color:var(--ink)}
 .skel .ph{animation:pulse 1.6s ease-in-out infinite}
-.skel .ln{height:12px;background:var(--sunk);margin-top:14px;width:60%;animation:pulse 1.6s ease-in-out infinite}
+.skel .ln{height:12px;border-radius:3px;background:var(--sunk);margin-top:14px;width:60%;animation:pulse 1.6s ease-in-out infinite}
 .skel .ln+.ln{width:40%;margin-top:8px}
 @keyframes pulse{50%{opacity:.55}}
 
@@ -213,7 +219,7 @@ section.block{padding:clamp(64px,10vw,128px) 0}
 .tl-dot{width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--brass);translate:-50% -50%;box-sizing:border-box}
 .tl-it{position:absolute;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .tl-it.flip{flex-direction:row-reverse;text-align:right}
-.tl-it .th{width:80px;height:100px;flex:none;overflow:hidden;background:var(--sunk)}
+.tl-it .th{width:80px;height:100px;flex:none;overflow:hidden;background:var(--sunk);border-radius:8px;isolation:isolate}
 .tl-it img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .tl-it:hover img{transform:scale(1.07)}
 .tl-it.sold img{filter:grayscale(1)}
@@ -653,8 +659,8 @@ function card(w, i) {
   const shown = S.seen.has(w.id) || !io;
   return `<a class="card rv${shown ? ' in' : ''}" style="--d:${(i % 3) * 0.12}s" href="#reloj/${encodeURIComponent(w.id)}" data-id="${esc(w.id)}">
     <div class="ph">
-      <img src="${esc(w.photos[0])}" alt="${esc(name)}" loading="lazy" decoding="async">
-      ${w.photos[1] ? `<img class="alt" src="${esc(w.photos[1])}" alt="" loading="lazy" decoding="async" aria-hidden="true">` : ''}
+      ${w.photos.slice(0, 8).map((p, k) => k ? `<img src="${esc(p)}" alt="" loading="lazy" decoding="async" aria-hidden="true">` : `<img class="on" src="${esc(p)}" alt="${esc(name)}" loading="lazy" decoding="async">`).join('')}
+      ${w.photos.length > 1 ? `<span class="bars" aria-hidden="true">${w.photos.slice(0, 8).map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span>` : ''}
       ${badge}
     </div>
     <div class="cap">
@@ -843,6 +849,28 @@ function copyDmText() {
   navigator.clipboard.writeText(t('dm_text', [title(w), w.ref && `(ref. ${w.ref})`].filter(Boolean).join(' ')) + ' ' + location.href).then(() => toast(t('dm_copied'))).catch(() => {});
 }
 let tt; function toast(m) { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+
+// ---------- hovering a card plays through its photos ----------
+const canHover = matchMedia('(hover: hover)');
+let hov = null, hovT = 0;
+const showPh = (c, i) => {
+  c.querySelectorAll('.ph img').forEach((im, k) => { const was = im.classList.contains('on'); im.classList.toggle('prev', was && k !== i); im.classList.toggle('on', k === i); });
+  c.querySelectorAll('.bars i').forEach((b, k) => b.classList.toggle('on', k === i));
+};
+const startHover = c => {
+  const n = c.querySelectorAll('.ph img').length; if (n < 2) return;
+  let i = 0;
+  const tick = () => { i = (i + 1) % n; showPh(c, i); hovT = setTimeout(tick, 2600); };
+  hovT = setTimeout(tick, 700);
+};
+const stopHover = c => { clearTimeout(hovT); if (c.isConnected) showPh(c, 0); };
+document.addEventListener('mouseover', e => {
+  const c = e.target.closest('.card');
+  if (c === hov) return;
+  if (hov) stopHover(hov);
+  hov = c;
+  if (c && canHover.matches) startHover(c);
+});
 
 // ---------- chrome ----------
 const bar = $('#bar');
